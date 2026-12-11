@@ -1,0 +1,110 @@
+������� �� ���������������.
+SET
+===== 3.1. Порожні значення у вихідних даних =====
+ column_name  | empty  |  total  
+--------------+--------+---------
+ invoice      |      0 | 1067371
+ country      |      0 | 1067371
+ customer_id  | 243007 | 1067371
+ description  |   4382 | 1067371
+ invoice_date |      0 | 1067371
+ stock_code   |      0 | 1067371
+ quantity     |      0 | 1067371
+ price        |      0 | 1067371
+(8 �����)
+
+--- Частка гостьових рядків (без customer_id) за роками
+ year |  rows  | guest_rows | guest_pct 
+------+--------+------------+-----------
+ 2009 |  45228 |      13468 |     29.78
+ 2010 | 522714 |     110090 |     21.06
+ 2011 | 499429 |     119449 |     23.92
+(3 �����)
+
+===== 3.2. Точні дублікати рядків (усі поля однакові) =====
+                      kind                       | duplicated_groups | extra_rows 
+-------------------------------------------------+-------------------+------------
+ в одному вивантаженні                           |             10705 |      11491
+ у двох вивантаженнях (перекриття 01–09.12.2010) |             22202 |      22844
+(2 �����)
+
+--- Період перекриття двох файлів
+ source_file |      first_row      |      last_row       |  rows  
+-------------+---------------------+---------------------+--------
+ 2009_2010   | 2009-12-01 07:45:00 | 2010-12-09 20:01:00 | 525461
+ 2010_2011   | 2010-12-01 08:26:00 | 2011-12-09 12:50:00 | 541910
+(2 �����)
+
+===== 3.3. Дублікати за ключами нормалізованих таблиць =====
+                   key                    | duplicates 
+------------------------------------------+------------
+ products.stock_code (PK)                 |          0
+ products.description                     |        558
+ invoices.invoice_no (PK)                 |          0
+ invoice_lines (invoice_no, line_no) (PK) |          0
+ invoice_lines (invoice_no, stock_code)   |      11612
+(5 �����)
+
+===== 3.4. Аномалії та бізнес-особливості =====
+                  check_name                   | rows_found 
+-----------------------------------------------+------------
+ Рахунки-сторно (номер на C)                   |       8292
+ Рахунки-коригування боргу (номер на A)        |          6
+ Рядки з від’ємною кількістю                   |      22496
+ …з них не у сторно (списання, пошкодження)    |       3393
+ Рядки з нульовою ціною                        |       6014
+ Рядки з від’ємною ціною                       |          5
+ Рядки з ціною 0,001                           |         18
+ Нетоварні коди (доставка, збори, ваучери)     |         34
+ Коди товарів з кількома назвами               |       1214
+ Товари без жодної назви                       |        355
+ Клієнти, що змінювали країну                  |         13
+ Рахунки з рядками в різний час                |         83
+ Країна «Unspecified» або «European Community» |         33
+(13 �����)
+
+--- Приклад: один код товару з різними назвами
+ stock_code |         description          | rows 
+------------+------------------------------+------
+ 20713      | JUMBO BAG OWLS               | 1372
+ 20713      |                              |    5
+ 20713      | Marked as 23343              |    1
+ 20713      | missing                      |    1
+ 20713      | found                        |    1
+ 20713      | wrongly coded 23343          |    1
+ 20713      | wrongly marked 23343         |    1
+ 20713      | wrongly marked. 23343 in box |    1
+(8 �����)
+
+===== 3.5. Покриття класифікації категорій =====
+       category_name       | is_product | products 
+---------------------------+------------+----------
+ Other Products            | t          |      818
+ Jewellery & Accessories   | t          |      468
+ Storage & Organisation    | t          |      389
+ Candles & Holders         | t          |      363
+ Mugs & Cups               | t          |      363
+ Home Decorations          | t          |      325
+ Clocks, Frames & Signs    | t          |      277
+ Home Textiles             | t          |      242
+ Tableware                 | t          |      239
+ Paper & Stationery        | t          |      232
+ Cards & Gift Wrap         | t          |      231
+ Christmas                 | t          |      223
+ Bags                      | t          |      151
+ Kitchen Utensils          | t          |      145
+ Garden Accessories        | t          |      137
+ Easter                    | t          |      131
+ Baking & Kitchen Textiles | t          |      129
+ Lights & Lanterns         | t          |      107
+ Toys & Games              | t          |      101
+ Tools & Gadgets           | t          |       63
+ Party Supplies            | t          |       51
+ Bottles & Jugs            | t          |       33
+ Kids & Baby               | t          |       28
+ Lunch Boxes & Bags        | t          |       24
+ Fees & Adjustments        | f          |       22
+ Gift Vouchers             | f          |        9
+ Postage & Delivery        | f          |        3
+(27 �����)
+

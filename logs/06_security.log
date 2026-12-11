@@ -1,0 +1,79 @@
+SET
+DO
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+CREATE SCHEMA
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+===== Ролі =====
+ rolname  | can_login | superuser | create_db | conn_limit 
+----------+-----------+-----------+-----------+------------
+ admin    | t         | f         | f         |         -1
+ analyst  | t         | f         | f         |         10
+ etl_user | t         | f         | f         |         -1
+(3 �����)
+
+===== Матриця прав на таблиці OLTP =====
+   role   |    table_name    | sel | ins | upd | del 
+----------+------------------+-----+-----+-----+-----
+ admin    | invoice_lines    | t   | t   | t   | t
+ admin    | invoices         | t   | t   | t   | t
+ admin    | raw_transactions | t   | t   | t   | t
+ admin    | v_sales          | t   | t   | t   | t
+ analyst  | invoice_lines    | t   | f   | f   | f
+ analyst  | invoices         | t   | f   | f   | f
+ analyst  | raw_transactions | f   | f   | f   | f
+ analyst  | v_sales          | t   | f   | f   | f
+ etl_user | invoice_lines    | t   | f   | f   | f
+ etl_user | invoices         | t   | f   | f   | f
+ etl_user | raw_transactions | t   | f   | f   | f
+ etl_user | v_sales          | t   | f   | f   | f
+(12 �����)
+
+--- Стовпцеві права analyst на oltp.category_rules
+ column_name | analyst_can_read 
+-------------+------------------
+ priority    | t
+ match_type  | t
+ pattern     | f
+ category_id | t
+(4 �����)
+
+===== Права за замовчуванням для майбутніх об’єктів DWH =====
+ creator  | object_type |                                acl                                
+----------+-------------+-------------------------------------------------------------------
+ admin    | S           | {etl_user=rU/admin}
+ admin    | f           | {etl_user=X/admin}
+ admin    | r           | {analyst=r/admin,etl_user=arw/admin}
+ postgres | S           | {admin=rwU/postgres,etl_user=rU/postgres}
+ postgres | f           | {etl_user=X/postgres}
+ postgres | r           | {admin=arwdDxt/postgres,analyst=r/postgres,etl_user=arw/postgres}
+(6 �����)
+

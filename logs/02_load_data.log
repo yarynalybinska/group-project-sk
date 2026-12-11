@@ -1,0 +1,37 @@
+SET
+TRUNCATE TABLE
+===== 2.1. Вихідні файли -> raw_transactions =====
+COPY 525461
+UPDATE 525461
+COPY 541910
+UPDATE 541910
+===== 2.2. Довідники =====
+COPY 43
+COPY 39
+COPY 28
+===== 2.3. Нормалізація =====
+CREATE VIEW
+INSERT 0 5942
+INSERT 0 5304
+INSERT 0 53628
+INSERT 0 1033036
+ANALYZE
+===== Кількість рядків =====
+    table_name    |  rows   
+------------------+---------
+ raw_transactions | 1067371
+ invoice_lines    | 1033036
+ invoices         |   53628
+ customers        |    5942
+ products         |    5304
+ countries        |      43
+ categories       |      39
+ category_rules   |      28
+(8 �����)
+
+===== Контрольні значення (мають збігатися в усіх учасників) =====
+ duplicates_removed | gross_sales |  returns   | net_revenue | sales_invoices | customers_with_sales 
+--------------------+-------------+------------+-------------+----------------+----------------------
+              34335 | 19643741.87 | -716410.97 | 18927330.90 |          39516 |                 5852
+(1 �����)
+

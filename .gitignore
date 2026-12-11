@@ -1,0 +1,14 @@
+# Старa вкладена копія проєкту
+/01_PostgreSQL_SQL/
+
+# Файли з паролями та секретами
+.env
+.env.*
+*.secret
+secrets.*
+
+# Тимчасові файли
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak

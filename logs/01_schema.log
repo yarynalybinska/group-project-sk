@@ -1,0 +1,26 @@
+SET
+DROP SCHEMA
+CREATE SCHEMA
+COMMENT
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE VIEW
+    table_name    | table_type 
+------------------+------------
+ categories       | BASE TABLE
+ category_rules   | BASE TABLE
+ countries        | BASE TABLE
+ customers        | BASE TABLE
+ invoice_lines    | BASE TABLE
+ invoices         | BASE TABLE
+ products         | BASE TABLE
+ raw_transactions | BASE TABLE
+ v_sales          | VIEW
+(9 рядків)
+

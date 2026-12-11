@@ -1,0 +1,240 @@
+������� �� ���������������.
+SET
+===== 5.1. Топ-10 товарів за чистим доходом (RANK) =====
+ rank | stock_code |             description             | net_units | invoices | gross_sales |  revenue  
+------+------------+-------------------------------------+-----------+----------+-------------+-----------
+    1 | 22423      | REGENCY CAKESTAND 3 TIER            |     25028 |     3918 |   330590.32 | 314045.02
+    2 | 85123A     | WHITE HANGING HEART T-LIGHT HOLDER  |     90566 |     5365 |   257724.71 | 248337.61
+    3 | 85099B     | JUMBO BAG RED RETROSPOT             |     95544 |     3989 |   180569.34 | 178400.52
+    4 | 47566      | PARTY BUNTING                       |     27915 |     2674 |   148318.28 | 147079.73
+    5 | 84879      | ASSORTED COLOUR BIRD ORNAMENT       |     79571 |     2807 |   129324.49 | 128550.42
+    6 | 22086      | PAPER CHAIN KIT 50'S CHRISTMAS      |     34494 |     2018 |   117760.29 | 116298.59
+    7 | 79321      | CHILLI LIGHTS                       |     15696 |     1135 |    80540.88 |  79905.13
+    8 | 22197      | SMALL POPCORN HOLDER                |     87695 |     2322 |    79520.20 |  78903.62
+    9 | 22386      | JUMBO BAG PINK POLKADOT             |     38955 |     2245 |    76324.62 |  75457.64
+   10 | 84347      | ROTATING SILVER ANGELS T-LIGHT HLDR |     22028 |      756 |    71300.40 |  70969.95
+(10 �����)
+
+===== 5.2. Середній чек по місяцях (AVG ... OVER) =====
+  month  | invoices | avg_check 
+---------+----------+-----------
+ 2009-12 |     1666 |    478.93
+ 2010-01 |     1049 |    583.70
+ 2010-02 |     1189 |    452.41
+ 2010-03 |     1647 |    462.48
+ 2010-04 |     1435 |    450.41
+ 2010-05 |     1484 |    433.62
+ 2010-06 |     1612 |    432.12
+ 2010-07 |     1507 |    420.04
+ 2010-08 |     1402 |    480.77
+ 2010-09 |     1789 |    485.88
+ 2010-10 |     2244 |    487.71
+ 2010-11 |     2719 |    525.82
+ 2010-12 |     1550 |    500.41
+ 2011-01 |     1081 |    620.15
+ 2011-02 |     1093 |    464.59
+ 2011-03 |     1440 |    479.05
+ 2011-04 |     1235 |    417.31
+ 2011-05 |     1668 |    443.62
+ 2011-06 |     1525 |    483.65
+ 2011-07 |     1452 |    473.98
+ 2011-08 |     1339 |    540.86
+ 2011-09 |     1818 |    565.61
+ 2011-10 |     2005 |    550.28
+ 2011-11 |     2751 |    527.84
+ 2011-12 |      816 |    753.04
+(25 �����)
+
+===== 5.3. Дохід, кумулятивний дохід і зміна до місяця та року раніше (SUM OVER, LAG) =====
+  month  |  revenue   | cumulative_revenue | mom_pct | yoy_pct 
+---------+------------+--------------------+---------+---------
+ 2009-12 |  778343.08 |          778343.08 |         |        
+ 2010-01 |  604831.79 |         1383174.87 |  -22.29 |        
+ 2010-02 |  525334.23 |         1908509.10 |  -13.14 |        
+ 2010-03 |  752102.13 |         2660611.23 |   43.17 |        
+ 2010-04 |  636315.67 |         3296926.90 |  -15.40 |        
+ 2010-05 |  606299.14 |         3903226.04 |   -4.72 |        
+ 2010-06 |  670246.33 |         4573472.37 |   10.55 |        
+ 2010-07 |  615861.59 |         5189333.96 |   -8.11 |        
+ 2010-08 |  661640.12 |         5850974.08 |    7.43 |        
+ 2010-09 |  841556.70 |         6692530.78 |   27.19 |        
+ 2010-10 | 1068970.16 |         7761500.94 |   27.02 |        
+ 2010-11 | 1394601.80 |         9156102.74 |   30.46 |        
+ 2010-12 |  758090.50 |         9914193.24 |  -45.64 |   -2.60
+ 2011-01 |  578855.19 |        10493048.43 |  -23.64 |   -4.29
+ 2011-02 |  499464.35 |        10992512.78 |  -13.72 |   -4.92
+ 2011-03 |  679329.21 |        11671841.99 |   36.01 |   -9.68
+ 2011-04 |  482061.93 |        12153903.92 |  -29.04 |  -24.24
+ 2011-05 |  731004.77 |        12884908.69 |   51.64 |   20.57
+ 2011-06 |  723845.14 |        13608753.83 |   -0.98 |    8.00
+ 2011-07 |  676804.58 |        14285558.41 |   -6.50 |    9.90
+ 2011-08 |  701289.93 |        14986848.34 |    3.62 |    5.99
+ 2011-09 | 1011302.24 |        15998150.58 |   44.21 |   20.17
+ 2011-10 | 1061701.22 |        17059851.80 |    4.98 |   -0.68
+ 2011-11 | 1427087.04 |        18486938.84 |   34.42 |    2.33
+ 2011-12 |  440392.06 |        18927330.90 |  -69.14 |  -41.91
+(25 �����)
+
+===== 5.4. Сегменти клієнтів NTILE(4) (без гостей) =====
+ segment | customers | avg_spent | avg_invoices | revenue_share_pct 
+---------+-----------+-----------+--------------+-------------------
+       1 |      1458 |   9104.83 |        16.50 |             81.13
+       2 |      1458 |   1373.98 |         4.79 |             12.24
+       3 |      1458 |    553.73 |         2.46 |              4.93
+       4 |      1458 |    189.32 |         1.33 |              1.69
+(4 �����)
+
+===== 5.5. Рекурсивний CTE: category_path і рівень вкладеності =====
+CREATE VIEW
+ level | categories 
+-------+------------
+     1 |          9
+     2 |         24
+     3 |          6
+(3 �����)
+
+ in_table | in_tree 
+----------+---------
+       39 |      39
+(1 �����)
+
+--- Уся ієрархія
+ category_id | level |              tree              |                  category_path                  
+-------------+-------+--------------------------------+-------------------------------------------------
+           3 |     1 | Fashion & Accessories          | Fashion & Accessories
+         121 |     2 |     Bags                       | Bags/Fashion & Accessories
+         122 |     2 |     Jewellery & Accessories    | Jewellery & Accessories/Fashion & Accessories
+           7 |     1 | Garden & Outdoor               | Garden & Outdoor
+         161 |     2 |     Garden Accessories         | Garden Accessories/Garden & Outdoor
+           1 |     1 | Home & Living                  | Home & Living
+          12 |     2 |     Home Decor                 | Home Decor/Home & Living
+         104 |     3 |         Clocks, Frames & Signs | Clocks, Frames & Signs/Home Decor/Home & Living
+         103 |     3 |         Home Decorations       | Home Decorations/Home Decor/Home & Living
+         105 |     2 |     Home Textiles              | Home Textiles/Home & Living
+          11 |     2 |     Lighting                   | Lighting/Home & Living
+         101 |     3 |         Candles & Holders      | Candles & Holders/Lighting/Home & Living
+         102 |     3 |         Lights & Lanterns      | Lights & Lanterns/Lighting/Home & Living
+         106 |     2 |     Storage & Organisation     | Storage & Organisation/Home & Living
+         107 |     2 |     Tools & Gadgets            | Tools & Gadgets/Home & Living
+           5 |     1 | Kids & Toys                    | Kids & Toys
+         142 |     2 |     Kids & Baby                | Kids & Baby/Kids & Toys
+         141 |     2 |     Toys & Games               | Toys & Games/Kids & Toys
+           2 |     1 | Kitchen & Dining               | Kitchen & Dining
+         114 |     2 |     Baking & Kitchen Textiles  | Baking & Kitchen Textiles/Kitchen & Dining
+          21 |     2 |     Drinkware                  | Drinkware/Kitchen & Dining
+         112 |     3 |         Bottles & Jugs         | Bottles & Jugs/Drinkware/Kitchen & Dining
+         111 |     3 |         Mugs & Cups            | Mugs & Cups/Drinkware/Kitchen & Dining
+         115 |     2 |     Kitchen Utensils           | Kitchen Utensils/Kitchen & Dining
+         116 |     2 |     Lunch Boxes & Bags         | Lunch Boxes & Bags/Kitchen & Dining
+         113 |     2 |     Tableware                  | Tableware/Kitchen & Dining
+           9 |     1 | Other                          | Other
+         181 |     2 |     Other Products             | Other Products/Other
+           6 |     1 | Seasonal                       | Seasonal
+         151 |     2 |     Christmas                  | Christmas/Seasonal
+         152 |     2 |     Easter                     | Easter/Seasonal
+           8 |     1 | Services                       | Services
+         172 |     2 |     Fees & Adjustments         | Fees & Adjustments/Services
+         173 |     2 |     Gift Vouchers              | Gift Vouchers/Services
+         171 |     2 |     Postage & Delivery         | Postage & Delivery/Services
+           4 |     1 | Stationery & Party             | Stationery & Party
+         131 |     2 |     Cards & Gift Wrap          | Cards & Gift Wrap/Stationery & Party
+         132 |     2 |     Paper & Stationery         | Paper & Stationery/Stationery & Party
+         133 |     2 |     Party Supplies             | Party Supplies/Stationery & Party
+(39 �����)
+
+--- Товари з category_path (перші 10)
+ stock_code |         description         | level |             category_path             
+------------+-----------------------------+-------+---------------------------------------
+ 10002      | INFLATABLE POLITICAL GLOBE  |     2 | Other Products/Other
+ 10002R     | ROBOT PENCIL SHARPNER       |     2 | Paper & Stationery/Stationery & Party
+ 10080      | GROOVY CACTUS INFLATABLE    |     2 | Other Products/Other
+ 10109      | BENDY COLOUR PENCILS        |     2 | Paper & Stationery/Stationery & Party
+ 10120      | DOGGY RUBBER                |     2 | Paper & Stationery/Stationery & Party
+ 10123C     | HEARTS WRAPPING TAPE        |     2 | Cards & Gift Wrap/Stationery & Party
+ 10123G     | ARMY CAMO WRAPPING TAPE     |     2 | Cards & Gift Wrap/Stationery & Party
+ 10124A     | SPOTS ON RED BOOKCOVER TAPE |     2 | Home Textiles/Home & Living
+ 10124C     |                             |     2 | Other Products/Other
+ 10124G     | ARMY CAMO BOOKCOVER TAPE    |     2 | Home Textiles/Home & Living
+(10 �����)
+
+===== 5.6. CUBE: дохід за розділами і роками =====
+      department       | year  | grouping_level | invoices |   revenue   
+-----------------------+-------+----------------+----------+-------------
+ <ALL>                 | <ALL> |              3 |    39516 | 18927330.90
+ <ALL>                 | 2009  |              2 |     1666 |   778343.08
+ <ALL>                 | 2010  |              2 |    19627 |  9135850.16
+ <ALL>                 | 2011  |              2 |    18223 |  9013137.66
+ Fashion & Accessories | <ALL> |              1 |    20222 |  1668724.91
+ Garden & Outdoor      | <ALL> |              1 |    12386 |   624658.08
+ Home & Living         | <ALL> |              1 |    34335 |  7348819.25
+ Kids & Toys           | <ALL> |              1 |    12168 |   524340.17
+ Kitchen & Dining      | <ALL> |              1 |    30517 |  4373384.67
+ Other                 | <ALL> |              1 |    22669 |  1388921.37
+ Seasonal              | <ALL> |              1 |    14080 |  1067550.48
+ Stationery & Party    | <ALL> |              1 |    24296 |  1930931.97
+ Fashion & Accessories | 2009  |              0 |      853 |    73544.38
+ Fashion & Accessories | 2010  |              0 |    10103 |   754525.62
+ Fashion & Accessories | 2011  |              0 |     9266 |   840654.91
+ Garden & Outdoor      | 2009  |              0 |      391 |    39018.28
+ Garden & Outdoor      | 2010  |              0 |     6133 |   323150.76
+ Garden & Outdoor      | 2011  |              0 |     5862 |   262489.04
+ Home & Living         | 2009  |              0 |     1477 |   336970.93
+ Home & Living         | 2010  |              0 |    17077 |  3513610.43
+ Home & Living         | 2011  |              0 |    15781 |  3498237.89
+ Kids & Toys           | 2009  |              0 |      413 |    13527.13
+ Kids & Toys           | 2010  |              0 |     6224 |   264489.22
+ Kids & Toys           | 2011  |              0 |     5531 |   246323.82
+ Kitchen & Dining      | 2009  |              0 |     1240 |   153134.63
+ Kitchen & Dining      | 2010  |              0 |    15117 |  2116337.13
+ Kitchen & Dining      | 2011  |              0 |    14160 |  2103912.91
+ Other                 | 2009  |              0 |      969 |    67918.77
+ Other                 | 2010  |              0 |    11303 |   709395.59
+ Other                 | 2011  |              0 |    10397 |   611607.01
+ Seasonal              | 2009  |              0 |      701 |    36805.14
+ Seasonal              | 2010  |              0 |     6540 |   487743.87
+ Seasonal              | 2011  |              0 |     6839 |   543001.47
+ Stationery & Party    | 2009  |              0 |      915 |    57423.82
+ Stationery & Party    | 2010  |              0 |    11976 |   966597.54
+ Stationery & Party    | 2011  |              0 |    11405 |   906910.61
+(36 �����)
+
+===== 5.7. ROLLUP: регіон → країна, 2011 рік (топ-3 країни регіону + підсумки) =====
+        region        |       country        | grouping_level | invoices |  revenue   
+----------------------+----------------------+----------------+----------+------------
+ UK & Ireland         | United Kingdom       |              0 |    16461 | 7590378.11
+ UK & Ireland         | EIRE                 |              0 |      265 |  250700.07
+ UK & Ireland         | Channel Islands      |              0 |       24 |   19612.86
+ UK & Ireland         | усі                  |              1 |    16750 | 7860691.04
+ Western Europe       | Netherlands          |              0 |       90 |  274725.06
+ Western Europe       | Germany              |              0 |      414 |  188036.22
+ Western Europe       | France               |              0 |      362 |  173579.74
+ Western Europe       | усі                  |              1 |     1023 |  731223.48
+ Asia-Pacific         | Australia            |              0 |       53 |  135984.90
+ Asia-Pacific         | Japan                |              0 |       16 |   27714.72
+ Asia-Pacific         | Hong Kong            |              0 |        7 |    9733.24
+ Asia-Pacific         | усі                  |              1 |       80 |  182553.25
+ Southern Europe      | Spain                |              0 |       84 |   50042.92
+ Southern Europe      | Portugal             |              0 |       44 |   24819.35
+ Southern Europe      | Italy                |              0 |       33 |   14642.84
+ Southern Europe      | усі                  |              1 |      184 |  107167.79
+ Northern Europe      | Sweden               |              0 |       32 |   32520.11
+ Northern Europe      | Norway               |              0 |       30 |   28505.84
+ Northern Europe      | Finland              |              0 |       39 |   17650.74
+ Northern Europe      | усі                  |              1 |      124 |   99179.54
+ Middle East & Africa | Israel               |              0 |        8 |    8129.41
+ Middle East & Africa | United Arab Emirates |              0 |        2 |    1864.78
+ Middle East & Africa | Lebanon              |              0 |        1 |    1693.88
+ Middle East & Africa | усі                  |              1 |       15 |   13164.21
+ Eastern Europe       | Poland               |              0 |       18 |    6604.98
+ Eastern Europe       | Czech Republic       |              0 |        2 |     671.72
+ Eastern Europe       | усі                  |              1 |       20 |    7276.70
+ Americas             | Canada               |              0 |        5 |    3115.44
+ Americas             | USA                  |              0 |        5 |    1730.92
+ Americas             | Brazil               |              0 |        1 |    1143.60
+ Americas             | усі                  |              1 |       11 |    5989.96
+ Unknown              | Unspecified          |              0 |       13 |    4740.94
+ Unknown              | European Community   |              0 |        3 |    1150.75
+ Unknown              | усі                  |              1 |       16 |    5891.69
+ РАЗОМ                | усі                  |              3 |    18223 | 9013137.66
+(35 �����)
+

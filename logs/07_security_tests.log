@@ -1,0 +1,44 @@
+Пейджер не використовується.
+SET
+BEGIN
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+DO
+===== Р РµР·СѓР»СЊС‚Р°С‚Рё С‚РµСЃС‚С–РІ РґРѕСЃС‚СѓРїСѓ =====
+ n  |   role   |                            action                            | expected | actual  | result |                   message                    
+----+----------+--------------------------------------------------------------+----------+---------+--------+----------------------------------------------
+  1 | admin    | SELECT count(*) FROM oltp.raw_transactions                   | allowed  | allowed | PASS   | 
+  2 | admin    | INSERT INTO oltp.categories VALUES (999, 'Test', NULL, true) | allowed  | allowed | PASS   | 
+  3 | admin    | CREATE TABLE dwh._admin_test (id INT)                        | allowed  | allowed | PASS   | 
+  4 | admin    | DELETE FROM dwh._access_probe                                | allowed  | allowed | PASS   | 
+  5 | analyst  | SELECT count(*) FROM oltp.invoices                           | allowed  | allowed | PASS   | 
+  6 | analyst  | SELECT sum(revenue) FROM oltp.v_sales                        | allowed  | allowed | PASS   | 
+  7 | analyst  | SELECT * FROM oltp.v_category_tree                           | allowed  | allowed | PASS   | 
+  8 | analyst  | SELECT count(*) FROM oltp.raw_transactions                   | denied   | denied  | PASS   | permission denied for table raw_transactions
+  9 | analyst  | SELECT priority, category_id FROM oltp.category_rules        | allowed  | allowed | PASS   | 
+ 10 | analyst  | SELECT pattern FROM oltp.category_rules                      | denied   | denied  | PASS   | permission denied for table category_rules
+ 11 | analyst  | INSERT INTO oltp.categories VALUES (998, 'X', NULL, true)    | denied   | denied  | PASS   | permission denied for table categories
+ 12 | analyst  | UPDATE oltp.products SET description = 'x'                   | denied   | denied  | PASS   | permission denied for table products
+ 13 | analyst  | DELETE FROM oltp.invoice_lines                               | denied   | denied  | PASS   | permission denied for table invoice_lines
+ 14 | analyst  | SELECT * FROM dwh._access_probe                              | allowed  | allowed | PASS   | 
+ 15 | analyst  | INSERT INTO dwh._access_probe VALUES (2, 'x')                | denied   | denied  | PASS   | permission denied for table _access_probe
+ 16 | analyst  | CREATE TABLE dwh._analyst_test (id INT)                      | denied   | denied  | PASS   | permission denied for schema dwh
+ 17 | etl_user | SELECT count(*) FROM oltp.raw_transactions                   | allowed  | allowed | PASS   | 
+ 18 | etl_user | INSERT INTO oltp.categories VALUES (997, 'Y', NULL, true)    | denied   | denied  | PASS   | permission denied for table categories
+ 19 | etl_user | INSERT INTO dwh._access_probe VALUES (3, 'etl')              | allowed  | allowed | PASS   | 
+ 20 | etl_user | UPDATE dwh._access_probe SET val = 'upd'                     | allowed  | allowed | PASS   | 
+ 21 | etl_user | DELETE FROM dwh._access_probe                                | denied   | denied  | PASS   | permission denied for table _access_probe
+ 22 | etl_user | TRUNCATE dwh._access_probe                                   | denied   | denied  | PASS   | permission denied for table _access_probe
+ 23 | etl_user | DROP TABLE dwh._access_probe                                 | denied   | denied  | PASS   | must be owner of table _access_probe
+ 24 | etl_user | CREATE TABLE dwh._etl_test (id INT)                          | denied   | denied  | PASS   | permission denied for schema dwh
+(24 рядки)
+
+===== РџС–РґСЃСѓРјРѕРє =====
+ tests | passed | failed 
+-------+--------+--------
+    24 |     24 |      0
+(1 рядок)
+
+DO
+ROLLBACK

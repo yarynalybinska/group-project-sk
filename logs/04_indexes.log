@@ -1,0 +1,103 @@
+SET
+DROP INDEX
+===== ÐŸÐ»Ð°Ð½Ð¸ Ð”Ðž ÑÑ‚Ð²Ð¾Ñ€ÐµÐ½Ð½Ñ Ñ–Ð½Ð´ÐµÐºÑÑ–Ð² =====
+                   QUERY PLAN                   
+------------------------------------------------
+ Seq Scan on invoices (actual rows=510 loops=1)
+   Filter: (customer_id = 14911)
+   Rows Removed by Filter: 53118
+ Planning Time: 1.164 ms
+ Execution Time: 3.086 ms
+(5 ðÿäê³â)
+
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Finalize Aggregate (actual rows=1 loops=1)
+   ->  Gather (actual rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate (actual rows=1 loops=3)
+               ->  Parallel Seq Scan on invoice_lines (actual rows=1884 loops=3)
+                     Filter: ((stock_code)::text = '85123A'::text)
+                     Rows Removed by Filter: 342461
+ Planning Time: 1.103 ms
+ Execution Time: 54.496 ms
+(10 ðÿäê³â)
+
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Seq Scan on invoices (actual rows=105 loops=1)
+         Filter: ((invoice_date >= '2011-11-01 00:00:00'::timestamp without time zone) AND (invoice_date < '2011-11-02 00:00:00'::timestamp without time zone))
+         Rows Removed by Filter: 53523
+ Planning Time: 0.080 ms
+ Execution Time: 3.080 ms
+(6 ðÿäê³â)
+
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+===== ÐŸÐ»Ð°Ð½Ð¸ ÐŸÐ†Ð¡Ð›Ð¯ ÑÑ‚Ð²Ð¾Ñ€ÐµÐ½Ð½Ñ Ñ–Ð½Ð´ÐµÐºÑÑ–Ð² =====
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Bitmap Heap Scan on invoices (actual rows=510 loops=1)
+   Recheck Cond: (customer_id = 14911)
+   Heap Blocks: exact=278
+   ->  Bitmap Index Scan on idx_invoices_customer_id (actual rows=510 loops=1)
+         Index Cond: (customer_id = 14911)
+ Planning Time: 0.149 ms
+ Execution Time: 0.266 ms
+(7 ðÿäê³â)
+
+                                        QUERY PLAN                                        
+------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Bitmap Heap Scan on invoice_lines (actual rows=5653 loops=1)
+         Recheck Cond: ((stock_code)::text = '85123A'::text)
+         Heap Blocks: exact=3917
+         ->  Bitmap Index Scan on idx_invoice_lines_stock_code (actual rows=5653 loops=1)
+               Index Cond: ((stock_code)::text = '85123A'::text)
+ Planning Time: 0.080 ms
+ Execution Time: 6.108 ms
+(8 ðÿäê³â)
+
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Index Only Scan using idx_invoices_invoice_date on invoices (actual rows=105 loops=1)
+         Index Cond: ((invoice_date >= '2011-11-01 00:00:00'::timestamp without time zone) AND (invoice_date < '2011-11-02 00:00:00'::timestamp without time zone))
+         Heap Fetches: 0
+ Planning Time: 0.079 ms
+ Execution Time: 0.063 ms
+(6 ðÿäê³â)
+
+===== Ð£ÑÑ– Ñ–Ð½Ð´ÐµÐºÑÐ¸ ÑÑ…ÐµÐ¼Ð¸ oltp =====
+    tablename     |          indexname           |  size   
+------------------+------------------------------+---------
+ categories       | categories_category_name_key | 16 kB
+ categories       | categories_pkey              | 16 kB
+ categories       | idx_categories_parent_id     | 16 kB
+ category_rules   | category_rules_pkey          | 16 kB
+ countries        | countries_country_name_key   | 16 kB
+ countries        | countries_pkey               | 16 kB
+ customers        | customers_pkey               | 152 kB
+ customers        | idx_customers_country_id     | 64 kB
+ invoice_lines    | idx_invoice_lines_stock_code | 7272 kB
+ invoice_lines    | invoice_lines_pkey           | 31 MB
+ invoices         | idx_invoices_country_id      | 384 kB
+ invoices         | idx_invoices_customer_id     | 504 kB
+ invoices         | idx_invoices_invoice_date    | 1160 kB
+ invoices         | invoices_pkey                | 1496 kB
+ products         | idx_products_category_id     | 56 kB
+ products         | products_pkey                | 136 kB
+ raw_transactions | raw_transactions_pkey        | 46 MB
+(17 ðÿäê³â)
+

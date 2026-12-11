@@ -1,0 +1,40 @@
+category_id,category_name,parent_id,is_product
+1,Home & Living,,true
+2,Kitchen & Dining,,true
+3,Fashion & Accessories,,true
+4,Stationery & Party,,true
+5,Kids & Toys,,true
+6,Seasonal,,true
+7,Garden & Outdoor,,true
+8,Services,,false
+9,Other,,true
+11,Lighting,1,true
+12,Home Decor,1,true
+21,Drinkware,2,true
+101,Candles & Holders,11,true
+102,Lights & Lanterns,11,true
+103,Home Decorations,12,true
+104,"Clocks, Frames & Signs",12,true
+105,Home Textiles,1,true
+106,Storage & Organisation,1,true
+107,Tools & Gadgets,1,true
+111,Mugs & Cups,21,true
+112,Bottles & Jugs,21,true
+113,Tableware,2,true
+114,Baking & Kitchen Textiles,2,true
+115,Kitchen Utensils,2,true
+116,Lunch Boxes & Bags,2,true
+121,Bags,3,true
+122,Jewellery & Accessories,3,true
+131,Cards & Gift Wrap,4,true
+132,Paper & Stationery,4,true
+133,Party Supplies,4,true
+141,Toys & Games,5,true
+142,Kids & Baby,5,true
+151,Christmas,6,true
+152,Easter,6,true
+161,Garden Accessories,7,true
+171,Postage & Delivery,8,false
+172,Fees & Adjustments,8,false
+173,Gift Vouchers,8,false
+181,Other Products,9,true

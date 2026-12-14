@@ -1,0 +1,13 @@
+{
+    "run_id": "40a078ef-3358-4590-bebd-829abd0b4001",
+    "created_at": "2026-12-14T01:16:14.808827+00:00",
+    "codec": "zstd",
+    "datasets": [
+        {
+            "name": "sales_detail",
+            "path": "lake/sales_detail",
+            "rows": 1033036,
+            "partition": "order_month"
+        }
+    ]
+}

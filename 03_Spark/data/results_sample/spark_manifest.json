@@ -1,0 +1,48 @@
+{
+  "run_id": "11111111-2222-3333-4444-555555555555",
+  "steps": {
+    "batch": {
+      "rows_in": 1033036,
+      "rows_to_dwh": 1021236,
+      "rows_not_to_dwh": 11800,
+      "reasons": {
+        "EXCLUDED: unit_price <= 0 (write-off / adjustment)": 6014,
+        "EXCLUDED: non-product code (services, fees, postage)": 5780,
+        "EXCLUDED: adjustment invoice (A): bad debt": 6
+      },
+      "duplicate_keys": 0,
+      "revenue_mismatch_rows": 0,
+      "guest_rows": 235151,
+      "totals": {
+        "net_revenue": "18927330.90",
+        "sales": "19643741.87",
+        "returns": "-716410.97",
+        "sales_invoices": 39516,
+        "customers_sales": 5852
+      },
+      "control_check": "OK",
+      "control_diffs": {},
+      "months": 25
+    },
+    "stream_simulation": {
+      "files": 8,
+      "rows_regular": 8764,
+      "rows_late": 5
+    },
+    "streaming": {
+      "window": "1 day",
+      "watermark": "1 day",
+      "windows_final": 3,
+      "revenue_in_windows": 175612.72,
+      "revenue_dropped_as_late": 83.62
+    },
+    "export_dwh": {
+      "rows_for_dwh": 1021236,
+      "rows_spark_rejected": 11800,
+      "unique_key": "sales_line_id",
+      "parquet": "/home/claude/real_out/dwh_input/sales_detail_for_dwh",
+      "csv_dir": "/home/claude/real_out/dwh_input/csv"
+    }
+  },
+  "updated_at": "2026-12-16T15:47:47"
+}

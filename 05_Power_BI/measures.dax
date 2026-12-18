@@ -1,0 +1,52 @@
+// DAX-метрики Power BI — Online Retail II
+// Джерело: збережений TMDL-сценарій у 05_Power_BI.pbix.
+// Таблиця метрик: dwh sales_fact. Створювати окремо через New measure.
+
+// Сума всіх позицій. Повернення вже мають від’ємний знак.
+Чистий дохід =
+    SUM('dwh sales_fact'[line_amount])
+
+// Сума продажів до вирахування повернень.
+Валовий дохід =
+    CALCULATE([Чистий дохід], 'dwh sales_fact'[row_class] = "sale")
+
+// Від’ємна сума повернених позицій.
+Сума повернень =
+    CALCULATE([Чистий дохід], 'dwh sales_fact'[row_class] = "return")
+
+// Частка вартості повернень у валовому доході.
+Частка повернень =
+    DIVIDE(ABS([Сума повернень]), [Валовий дохід], 0)
+
+// Кожен рахунок продажу враховується один раз незалежно від кількості позицій.
+Кількість замовлень =
+    CALCULATE(DISTINCTCOUNT('dwh sales_fact'[invoice_no]), 'dwh sales_fact'[row_class] = "sale")
+
+// Валовий дохід на один рахунок продажу.
+Середній чек =
+    DIVIDE([Валовий дохід], [Кількість замовлень], 0)
+
+// Сумарна кількість проданих одиниць до повернень.
+Продано одиниць =
+    CALCULATE(SUM('dwh sales_fact'[quantity]), 'dwh sales_fact'[row_class] = "sale")
+
+// Унікальні покупці за customer_id, без гостей і повторного підрахунку історичних версій.
+Кількість покупців =
+    COUNTROWS(CALCULATETABLE(SUMMARIZE('dwh sales_fact', 'dwh dim_customer'[customer_id]), 'dwh sales_fact'[row_class] = "sale", KEEPFILTERS('dwh dim_customer'[is_guest] = FALSE())))
+
+// Чистий дохід за зміщений на місяць назад період. Використовуйте на осі місяців.
+Дохід попереднього місяця =
+    CALCULATE([Чистий дохід], DATEADD('dwh dim_date'[full_date], -1, MONTH))
+
+// Зміна чистого доходу порівняно з попереднім місяцем. Без бази порівняння повертається порожнє значення.
+Зміна доходу MoM =
+    VAR PrevMonthRevenue = [Дохід попереднього місяця] RETURN DIVIDE([Чистий дохід] - PrevMonthRevenue, PrevMonthRevenue)
+
+// Кількість записів у журналі виключень за вибраними причинами.
+Виключено записів =
+    COUNTROWS('dwh rejected_rows')
+
+// Частка рядків, що потрапили до фактів, від усього вхідного набору незалежно від фільтрів.
+Частка прийнятих записів =
+    VAR AcceptedRows = CALCULATE(COUNTROWS('dwh sales_fact'), REMOVEFILTERS()) VAR RejectedRows = CALCULATE([Виключено записів], REMOVEFILTERS()) RETURN DIVIDE(AcceptedRows, AcceptedRows + RejectedRows)
+
